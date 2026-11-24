@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "cad-solidcraft": {
+      "command": "solidcraft-cli",
+      "args": [
+        "mcp",
+        "--headless",
+        "--compact",
+        "--allow-any-path",
+        "--param-check",
+        "warn"
+      ]
+    }
+  }
+}

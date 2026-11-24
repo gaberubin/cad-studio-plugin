@@ -1,0 +1,18 @@
+{
+  "name": "cad",
+  "displayName": "CAD Studio",
+  "version": "0.3.0",
+  "description": "End-to-end engineering design specification, vertical-slice project planning, parametric 3D & 2D CAD (SolidCraft MCP primary, build123d Python secondary), OpenFOAM CFD analysis (Foundation v14 & OpenCFD), DFM verification, visual inspection, and interactive 3D preview.",
+  "author": {
+    "name": "Gabe Rubin",
+    "url": "https://github.com/gaberubin"
+  },
+  "homepage": "https://github.com/gaberubin/cad-studio-plugin",
+  "repository": "https://github.com/gaberubin/cad-studio-plugin",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Spec and plan a ventilated electronics enclosure using vertical tracer-bullet slices, then model Slice 1 in SolidCraft",
+    "Model an aerodynamic duct in SolidCraft or build123d and run an OpenFOAM CFD pressure-drop analysis",
+    "Use build123d to generate a parametric mounting bracket, export STEP and 3MF, and show an interactive 3D preview"
+  ]
+}
