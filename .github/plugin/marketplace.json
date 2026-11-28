@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/marketplace.schema.json",
+  "name": "cad-studio",
+  "owner": {
+    "name": "Gabe Rubin",
+    "url": "https://github.com/gaberubin"
+  },
+  "description": "CAD Studio: end-to-end mechanical engineering, GD&T, parametric 3D/2D CAD (SolidCraft & build123d), and OpenFOAM CFD plugin.",
+  "plugins": [
+    {
+      "name": "cad",
+      "description": "End-to-end engineering design spec, vertical-slice planning, ASME Y14.5-2018 & ISO GPS GD&T, SolidCraft & build123d CAD, OpenFOAM CFD, and verification.",
+      "version": "0.5.0",
+      "source": "./"
+    }
+  ]
+}

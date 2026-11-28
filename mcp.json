@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "cad-solidcraft": {
+      "type": "stdio",
+      "command": "solidcraft-cli",
+      "args": [
+        "mcp",
+        "--headless",
+        "--compact",
+        "--allow-any-path",
+        "--param-check",
+        "warn"
+      ]
+    }
+  }
+}

@@ -1,7 +1,8 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cad",
   "displayName": "CAD Studio",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "End-to-end engineering design specification, vertical-slice project planning, full-lifecycle GD&T (ASME Y14.5-2018 & ISO GPS linting, stack-ups, ISO 286 fits, vector 2D FCF overlays), parametric 3D & 2D CAD (SolidCraft MCP primary, build123d Python secondary), OpenFOAM CFD analysis, DFM verification, visual inspection, and interactive 3D preview.",
   "author": {
     "name": "Gabe Rubin",
@@ -9,6 +10,19 @@
   },
   "homepage": "https://github.com/gaberubin/cad-studio-plugin",
   "repository": "https://github.com/gaberubin/cad-studio-plugin",
+  "license": "MIT",
+  "keywords": [
+    "cad",
+    "solidcraft",
+    "build123d",
+    "openfoam",
+    "cfd",
+    "gdt",
+    "asme-y14-5",
+    "iso-gps",
+    "mechanical-engineering",
+    "3d-printing"
+  ],
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Spec and plan a CNC mounting bracket with ASME Y14.5-2018 GD&T, verify stack-ups, model in SolidCraft, and generate a GD&T drawing",
