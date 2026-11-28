@@ -1,6 +1,6 @@
 # Visual & Geometric Inspection Checklist
 
-Inspect rendered multi-angle PNGs (`read_file`) against every applicable item before handing files back.
+Visually inspect rendered multi-angle PNGs (using your image-reading tool, e.g., `Read` / `read_file`) against every applicable item before handing files back.
 
 ## 1. Macro Geometry & Orientation
 - [ ] Overall silhouette matches user intent from **Iso, Front, Top, and Right** views.

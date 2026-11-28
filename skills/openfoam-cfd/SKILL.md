@@ -17,13 +17,13 @@ Use this skill to run CFD analyses on CAD geometry produced by `solidcraft-cad`,
 
 ## Step 1: Check OpenFOAM Runtime
 
-Verify whether native OpenFOAM or a Docker/Podman container runtime is available:
+Verify whether native OpenFOAM or a Docker/Podman container runtime is available (resolve `scripts/...` relative to this skill's directory):
 
 ```bash
-python3 ~/.gemini/config/plugins/cad/skills/openfoam-cfd/scripts/openfoam_exec.py --check
+python3 scripts/openfoam_exec.py --check
 ```
 
-- **Native OpenFOAM:** Automatically sources `/opt/openfoam*/etc/bashrc` or `/usr/lib/openfoam/openfoam*/etc/bashrc` and auto-detects **Foundation v11–v14 (`foamRun`, `surfaceFeatures`)** vs **OpenCFD (`v23xx`/`v24xx`, `simpleFoam`, `surfaceFeatureExtract`)**. Note: if `/opt/openfoam*` is outside the sandbox mount, run `openfoam_exec.py` with `BypassSandbox: true`.
+- **Native OpenFOAM:** Automatically sources `/opt/openfoam*/etc/bashrc` or `/usr/lib/openfoam/openfoam*/etc/bashrc` and auto-detects **Foundation v11–v14 (`foamRun`, `surfaceFeatures`)** vs **OpenCFD (`v23xx`/`v24xx`, `simpleFoam`, `surfaceFeatureExtract`)**. Note: if your agent runs in a filesystem sandbox where `/opt/openfoam*` is outside the sandbox mount, run `openfoam_exec.py` unsandboxed (e.g., `BypassSandbox: true` in Antigravity, or unsandboxed shell approval in Claude Code / Codex).
 - **Container fallback:** Uses `docker` or `podman` with `OPENFOAM_IMAGE` (default `opencfd/openfoam-default`) when no native OpenFOAM installation is present.
 
 ## Step 2: Prepare CFD Geometry from CAD
@@ -40,7 +40,7 @@ Consult [solvers-and-bc.md](./references/solvers-and-bc.md) to confirm solver, t
 Scaffold a complete, SI-scaled case directly from your CAD STL:
 
 ```bash
-python3 ~/.gemini/config/plugins/cad/skills/openfoam-cfd/scripts/scaffold_case.py \
+python3 scripts/scaffold_case.py \
   exports/part.stl \
   --case-dir cfd/aero_run1 \
   --type external-aero \
@@ -63,7 +63,7 @@ Review the generated `0/*`, `constant/*`, and `system/*` dictionaries — especi
 Run meshing through `openfoam_exec.py`:
 
 ```bash
-EXEC="python3 ~/.gemini/config/plugins/cad/skills/openfoam-cfd/scripts/openfoam_exec.py --case cfd/aero_run1 --"
+EXEC="python3 scripts/openfoam_exec.py --case cfd/aero_run1 --"
 $EXEC blockMesh
 $EXEC surfaceFeatures         # Foundation v11-v14 (or `surfaceFeatureExtract` for OpenCFD)
 $EXEC snappyHexMesh -overwrite
@@ -86,16 +86,16 @@ $EXEC foamRun | tee cfd/aero_run1/log.foamRun   # Foundation v11-v14 (or `simple
 
 ## Step 6: Post-Process, Plot & Inspect Visually (Mandatory)
 
-Generate residual and integral monitor PNG plots and inspect them with `read_file`:
+Generate residual and integral monitor PNG plots and visually inspect them using your image-reading tool (e.g., `Read` / `read_file`):
 
 ```bash
-uv run ~/.gemini/config/plugins/cad/skills/openfoam-cfd/scripts/plot_cfd.py \
+uv run scripts/plot_cfd.py \
   --case cfd/aero_run1 \
   --log cfd/aero_run1/log.simpleFoam \
   --out-dir cfd/plots
 ```
 
-1. **Inspect `cfd/plots/residuals.png` and `cfd/plots/monitors.png` with `read_file`.**
+1. **Visually inspect `cfd/plots/residuals.png` and `cfd/plots/monitors.png` (using your image-reading tool).**
 2. Confirm:
    - Residuals dropped `>= 3–4` orders of magnitude (or plateaued at `< 1e-4` with steady monitors).
    - Integral quantities ($C_d$, $C_l$, $\Delta P$, $T_{\max}$, torque) have stabilized (variation `< 1%` over the final 10–20% of iterations).

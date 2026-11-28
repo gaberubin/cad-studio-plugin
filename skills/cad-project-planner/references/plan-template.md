@@ -88,7 +88,7 @@ flowchart LR
   - [ ] Closed solid matching bbox `L × W × H ± 0.05 mm`
   - [ ] Volume within `±2%` of hand calculation
   - [ ] `check_parameters` perturbation (`+15%`) rebuilds with 0 errors
-  - [ ] 4-view contact sheet visually inspected via `read_file`
+  - [ ] 4-view contact sheet visually inspected (image-reading tool)
 - **Artifacts:** `<part>.sc`, `exports/<part>_s1.step`, `renders/<part>_s1_sheet.png`
 
 ### S2 — <Next Functional Slice> `[AFK]` / `[HITL]`

@@ -15,7 +15,7 @@ Work with the user to turn an idea or problem statement into an unambiguous, bui
 ## Step 1: Check Scope & Select Rigor Tier First (Mandatory)
 
 - **Multi-part assembly check:** If the user is proposing a multi-part or coupled hardware system (e.g., an engine, gearbox, drone, multi-module assembly) that does not yet have a `PROJECT_MAP.md`, activate `cad-project-planner` first to map components, couplings, and system-level unknowns, then return here to author `components/<part>/DESIGN_SPEC.md` per component.
-- **Rigor tier:** Never force heavyweight bureaucracy on a weekend print, and never under-specify a safety-critical or high-performance assembly. **As your first step**, confirm the appropriate rigor tier using `ask_question` (unless the user already made it explicit):
+- **Rigor tier:** Never force heavyweight bureaucracy on a weekend print, and never under-specify a safety-critical or high-performance assembly. **As your first step**, confirm the appropriate rigor tier by asking the user (via your interactive question tool or a concise multiple-choice prompt, unless the user already made it explicit):
 
 | Tier | Best For | Interview Depth | Spec Output (`DESIGN_SPEC.md`) |
 | :--- | :--- | :--- | :--- |
@@ -27,7 +27,7 @@ Read the matching template in [spec-templates.md](./references/spec-templates.md
 
 ## Step 2: Gather Requirements Iteratively
 
-Use `ask_question` (with concrete recommended defaults) to walk through only the branches relevant to the chosen tier and project:
+Ask the user (via your interactive question tool or concise prompts with concrete recommended defaults) to walk through only the branches relevant to the chosen tier and project:
 1. **Problem & Functional Intent:** What does it do? What defines success vs failure?
 2. **Envelope & Mating Interfaces:** Bounding box limits, mounting patterns, off-the-shelf hardware (PCBs, motors, bearings, connectors, fasteners, pipes/ducts), keep-out zones, datum/origin convention.
 3. **Loads, Environment & Physics (Tier 2–3, or when applicable):**

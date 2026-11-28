@@ -30,10 +30,10 @@ Follow the convention in [parametric_bracket.py](./examples/parametric_bracket.p
 
 ## Step 2: Run, Validate, Export & Render via the Bundled Runner
 
-Run the bundled `uv` runner to execute `build()`, validate B-Rep & mesh geometry, export deliverables, and render a 4-view shaded PNG contact sheet headlessly:
+Run the bundled `uv` runner to execute `build()`, validate B-Rep & mesh geometry, export deliverables, and render a 4-view shaded PNG contact sheet headlessly (resolve `scripts/...` relative to this skill's directory):
 
 ```bash
-uv run ~/.gemini/config/plugins/cad/skills/build123d-cad/scripts/run_build123d.py <design.py> \
+uv run scripts/run_build123d.py <design.py> \
   --out-dir exports \
   --render-dir renders \
   --formats step,3mf,stl
@@ -55,5 +55,5 @@ The runner prints a JSON report containing:
 Activate `cad-verification` before declaring done:
 1. Check the runner JSON report: verify `is_valid: true`, `is_watertight: true` (for 3D solids), expected `bbox_mm`, and `brep_volume_mm3` against your hand calculations.
 2. Run a parametric perturbation check using `--param <key>=<new_val> --no-render` (into `/tmp`) to verify the script rebuilds cleanly across parameter changes.
-3. **Inspect `renders/<name>_sheet.png` with `read_file`** (plus any high-res SolidCraft GPU render if you want photorealistic or section views — SolidCraft can directly open the exported `.step`!).
-4. If the user wants an interactive 3D preview in chat, generate a self-contained zero-CDN HTML viewer from the exported `.stl` using `../cad-verification/scripts/stl_to_viewer_html.py`.
+3. **Visually inspect `renders/<name>_sheet.png` using your image-reading tool (e.g., `Read` / `read_file`)** (plus any high-res SolidCraft GPU render if you want photorealistic or section views — SolidCraft can directly open the exported `.step`!).
+4. If the user wants an interactive 3D preview, generate a self-contained zero-CDN HTML viewer from the exported `.stl` using `../cad-verification/scripts/stl_to_viewer_html.py`.

@@ -192,7 +192,7 @@ def cmd_add_component(args: argparse.Namespace) -> int:
 - **Pre-Build Acceptance Criteria (Hardware TDD):**
   - [ ] Closed solid matching bbox and volume within `±2%` of hand calculations
   - [ ] Parametric perturbation rebuilds cleanly with zero errors
-  - [ ] 4-view inspection contact sheet verified with `read_file`
+  - [ ] 4-view inspection contact sheet visually verified
 - **Artifacts:** `exports/{slug}_s1.step`, `renders/{slug}_s1_sheet.png`
 
 ## 3. Component Trials Ledger

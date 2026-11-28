@@ -40,10 +40,10 @@ This skill adapts Matt Pocock's engineering workflows (`grill-with-docs`, design
 
 ## Step 1: Initialize Project & Build the Living `PROJECT_MAP.md`
 
-When the user proposes a project, immediately scaffold the workspace with the bundled CLI helper:
+When the user proposes a project, immediately scaffold the workspace with the bundled CLI helper (resolve `scripts/project_tools.py` relative to this skill's directory):
 
 ```bash
-python3 ~/.gemini/config/plugins/cad/skills/cad-project-planner/scripts/project_tools.py init <project_dir> --name "<Project Name>"
+python3 scripts/project_tools.py init <project_dir> --name "<Project Name>"
 ```
 
 This initializes the directory layout, sets up Git + `solidcraft-cli textconv` diffing (`.gitattributes`), and creates `PROJECT_MAP.md` and `GLOSSARY.md`.
@@ -58,7 +58,7 @@ Immediately populate `PROJECT_MAP.md` (see [plan-template.md](./references/plan-
 
 ## Step 2: Grill the Frontier (`grill-with-docs` Style)
 
-Walk down the design tree systematically using `ask_question` (always offering a concrete recommended default):
+Walk down the design tree systematically by asking the user targeted questions (using your interactive question tool or concise multiple-choice prompts, always offering a concrete recommended default):
 - **Resolve system-level couplings FIRST** before diving into individual component specs.
 - Only ask questions currently on the **frontier** (whose prerequisites are already settled).
 - **Update docs live as answers lock down:**
@@ -72,7 +72,7 @@ Walk down the design tree systematically using `ask_question` (always offering a
 Once a component's upstream couplings in `PROJECT_MAP.md` are resolved:
 1. Register the component folder:
    ```bash
-   python3 ~/.gemini/config/plugins/cad/skills/cad-project-planner/scripts/project_tools.py add-component <project_dir> <component_slug> --engine solidcraft --cfd
+   python3 scripts/project_tools.py add-component <project_dir> <component_slug> --engine solidcraft --cfd
    ```
 2. Activate `engineering-design-spec` and `gdt-tolerancing` to author `components/<slug>/DESIGN_SPEC.md` and `components/<slug>/gdt_scheme.json` at the appropriate rigor tier (Tier 1 / 2 / 3), inheriting locked master datums (`DATUM_A`/`B`/`C`) and interface tolerances from `PROJECT_MAP.md`.
 3. Write `components/<slug>/plan.md` using **vertical tracer-bullet slices** (consult [slicing-patterns.md](./references/slicing-patterns.md)):
@@ -88,7 +88,7 @@ Real hardware design iterates through experiments. Track every meaningful CAD/CF
 
 1. **Create a trial folder before testing an idea or variant:**
    ```bash
-   python3 ~/.gemini/config/plugins/cad/skills/cad-project-planner/scripts/project_tools.py new-trial <project_dir> \
+   python3 scripts/project_tools.py new-trial <project_dir> \
      --component <component_slug> \
      --slug intake-fillet-r8 \
      --version v0.2 \
@@ -109,5 +109,5 @@ Real hardware design iterates through experiments. Track every meaningful CAD/CF
 Run the status dashboard at the start of any new session to see components, versions, open unknowns, and trial outcomes in one glance:
 
 ```bash
-python3 ~/.gemini/config/plugins/cad/skills/cad-project-planner/scripts/project_tools.py status <project_dir>
+python3 scripts/project_tools.py status <project_dir>
 ```
