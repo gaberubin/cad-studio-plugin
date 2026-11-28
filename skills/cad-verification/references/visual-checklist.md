@@ -23,7 +23,8 @@ Inspect rendered multi-angle PNGs (`read_file`) against every applicable item be
 - [ ] Flat resting face exists for 3D printing without needless supports.
 - [ ] 2D DXF/SVG profiles consist of closed, non-overlapping contours with no stray construction lines.
 
-## 5. 2D Engineering Drawings (When Applicable)
-- [ ] Orthographic views are properly aligned and scaled cleanly within the title block border.
-- [ ] Overall dimensions, hole callouts, and critical datums are readable with zero overlapping text/leaders.
-- [ ] `drawing.check` / `solidcraft-cli check` reports zero unresolved findings.
+## 5. 2D Engineering Drawings & GD&T Overlays (When Applicable)
+- [ ] Orthographic views are properly aligned (Third-Angle for ASME Y14.5-2018; First-Angle if ISO GPS requested) and scaled cleanly within the title block border.
+- [ ] Overall dimensions, basic dimensions (`[50.00]`), hole callouts, Datum Feature triangles (`A`/`B`/`C`), and boxed Feature Control Frames are crisp and readable with zero overlapping text/leaders.
+- [ ] Governing standard note (Rule #1 / ISO 8015) and General Profile note are visible on the sheet.
+- [ ] `drawing.check` / `solidcraft-cli check` and `gdt_tools.py lint gdt_scheme.json` report zero unresolved errors.

@@ -7,8 +7,9 @@ A modular, end-to-end engineering, CAD, and CFD plugin for Antigravity agents su
 | Component | Purpose |
 | :--- | :--- |
 | `mcp_config.json` | Connects Antigravity to `solidcraft-cli` MCP (`cad-solidcraft`) in headless compact mode |
-| `rules/AGENTS.md` | Always-on workflow routing, unit conventions (`mm` CAD / SI `m` CFD), deliverables, and mandatory verification gate |
+| `rules/AGENTS.md` | Always-on workflow routing, unit & GD&T conventions (`mm` CAD / ASME Y14.5-2018 primary & ISO GPS / SI `m` CFD), deliverables, and mandatory verification gate |
 | `skills/engineering-design-spec/` | Adaptive 3-tier engineering spec workflow (Quick Prototype, Standard Engineering, Formal/Systems) outputting `DESIGN_SPEC.md` |
+| `skills/gdt-tolerancing/` | Full-lifecycle GD&T workflow (**ASME Y14.5-2018** primary + **ISO GPS** on request): process-calibrated `gdt_scheme.json`, tier-scaled human governance, pure-Python `gdt_tools.py` (rule linter, fastener true-position, ISO 286 fits, Virtual Condition, WC/RSS/Monte Carlo stack-ups), and `render_gdt_sheet.py` (font-independent vector SVG FCF/Datum overlays onto SolidCraft drawings + standalone GD&T Control Sheets) |
 | `skills/cad-project-planner/` | Hierarchical CAD/CFD project lifecycle inspired by Matt Pocock (`PROJECT_MAP.md`, `GLOSSARY.md`, `adrs/`, `components/<part>/`, Git-backed revisions + `solidcraft-cli textconv`, `trials/TRIAL-NNN/`, vertical tracer-bullet slices `[AFK]`/`[HITL]`, `project_tools.py` CLI, optional GitHub issues) |
 | `skills/solidcraft-cad/` | Primary CAD workflow using SolidCraft MCP + CLI (parts, assemblies, sheet metal, drawings, STEP/3MF/STL/DXF/GLB) |
 | `skills/build123d-cad/` | Code-first Python B-Rep CAD workflow via `uv` + `build123d` (parametric scripts, algorithmic geometry, 2D SVG/DXF) |
@@ -54,4 +55,4 @@ Clone directly into your global Antigravity plugins folder:
 git clone https://github.com/gaberubin/cad-studio-plugin.git ~/.gemini/config/plugins/cad
 ```
 
-Antigravity automatically discovers and activates the plugin, its 6 skills, rules, and the `cad-solidcraft` MCP server.
+Antigravity automatically discovers and activates the plugin, its 7 skills, rules, and the `cad-solidcraft` MCP server.

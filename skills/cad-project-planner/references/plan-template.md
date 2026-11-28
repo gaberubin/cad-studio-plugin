@@ -12,7 +12,8 @@
 <What this system/assembly does, headline performance targets, budget/process constraints, and explicit non-goals.>
 
 ## 2. Durable System Architecture
-- **Coordinate System & Master Datum:** Metric `mm` (CAD) / SI `m` (CFD), Z-up; origin `(0, 0, 0)` at `<datum>`.
+- **Coordinate System & Master DRF (3-2-1):** Metric `mm` (CAD) / SI `m` (CFD), Z-up; `DATUM_A` (`<primary seating plane>`), `DATUM_B` (`<secondary face/axis>`), `DATUM_C` (`<tertiary clock/stop>`).
+- **GD&T Governing Standard:** `ASME Y14.5-2018` (metric mm, Rule #1 Envelope Principle) *(or `ISO GPS 1101/8015` if requested)*.
 - **Manufacturing Strategy:** <e.g., CNC 6061-T6 primary structure + FDM PETG ducts>
 - **CFD / Simulation Strategy:** <e.g., OpenFOAM Foundation v14 internal flow + thermal>
 

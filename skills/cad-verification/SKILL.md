@@ -36,13 +36,13 @@ Always inspect rendered PNGs with `read_file`:
    ```
 3. Open the PNG with `read_file` and check every item in [visual-checklist.md](./references/visual-checklist.md).
 
-## Gate 4: DFM & Tolerance Audit
-Consult [dfm-tolerances.md](./references/dfm-tolerances.md) for the target process (FDM, SLA, CNC, laser cutting, sheet metal) and verify:
-- Minimum wall thickness & feature sizes
-- Mating clearances (press-fit vs slip-fit vs moving joints)
-- Fastener hole sizes, counterbores, and heat-set insert bosses
-- Overhang angles / bridging / print orientation (3D printing) or inside corner radii (CNC) or kerf compensation (laser)
-- For 2D engineering drawings in SolidCraft, run `drawing.check` / `solidcraft-cli check` with zero unresolved findings.
+## Gate 4: DFM, GD&T & Tolerance Audit
+Consult [dfm-tolerances.md](./references/dfm-tolerances.md) and `gdt-tolerancing` for the target process (FDM, SLA, CNC, laser cutting, sheet metal) and verify:
+- **GD&T rule linter (Mandatory):** Run `python3 ~/.gemini/config/plugins/cad/skills/gdt-tolerancing/scripts/gdt_tools.py lint gdt_scheme.json` and confirm exit code `0` (`"valid": true`, zero errors). Review any process-capability warnings (`TIGHTER_THAN_PROCESS`).
+- **Tolerance stack-up & fit verification:** When `gdt_scheme.json` defines stack-ups, run `gdt_tools.py stackup gdt_scheme.json` and confirm all critical gaps pass (`PASS_WC` for safety-critical/CNC, or approved statistical yield). Verify fastener true-position (`fastener`), ISO 286 fits (`fit`), and Virtual Condition (`vc`) where applicable.
+- **Datum alignment & nominal mode:** Confirm 3D CAD `measure`/`body_topology` axes align with `DATUM_A`/`B`/`C` and match `nominal_mode` (`mean_of_tolerance` vs `basic_nominal`).
+- **DFM sanity:** Minimum wall thickness & feature sizes, mating clearances, fastener hole sizes/counterbores/heat-set bosses, overhangs/inside corner radii/kerf.
+- **2D GD&T drawings (when generated):** Run `drawing.check` / `solidcraft-cli check` with zero unresolved findings, overlay/render vector FCFs & Datum triangles via `render_gdt_sheet.py` (when native `drawing.gdt` is unavailable), and visually inspect the rendered GD&T PNG via `read_file`.
 
 ## Gate 5: Interactive 3D HTML Preview (Optional / On Request)
 When the user wants to orbit, zoom, or cross-section a part interactively in Antigravity or a browser, generate a 100% self-contained, zero-CDN WebGL viewer from any exported `.stl`:

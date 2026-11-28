@@ -16,9 +16,10 @@ Dependencies run inside an isolated `uv` environment using PEP 723 inline script
 ## Step 1: Structure Every Design Script Cleanly
 
 Follow the convention in [parametric_bracket.py](./examples/parametric_bracket.py):
-1. Define a top-level `PARAMS: dict[str, float | int | str]` dictionary with clear metric (`mm` / `deg`) names and comments.
+1. Define a top-level `PARAMS: dict[str, float | int | str]` dictionary with clear metric (`mm` / `deg`) names and comments (traceable to `DESIGN_SPEC.md` and `gdt_scheme.json`).
 2. Expose a `build(params: dict | None = None)` function that merges overrides onto `PARAMS` and returns a `build123d` `Part`, `Compound`, `Solid`, or `Sketch` (for pure 2D designs).
 3. Keep all dimensions derived from `p = {**PARAMS, **(params or {})}` — never scatter magic numbers inside features.
+4. **Datum-first & process-aware nominal alignment:** Align `DATUM_A` to `Plane.XY` (`Z = 0`), `DATUM_B` to primary axis/face (`X = 0` or `(0, 0, Z)`), and `DATUM_C` to clocking plane/hole, dimensioning features directly from those datums. Model direct-to-fabricate parts (FDM/SLA/laser) at **mean-of-tolerance** and drawing-controlled machined parts at **basic/nominal size** (consistent with `gdt_scheme.json`).
 
 ### Idiomatic build123d Guidelines
 - **Builder mode** (`with BuildPart() as part:`, `with BuildSketch(Plane.XY) as sk:`, `with BuildLine() as ln:`) is ideal for feature-tree style parts; **Algebra mode** (`Box(...) - Cylinder(...)`) is great for concise CSG or procedural loops.

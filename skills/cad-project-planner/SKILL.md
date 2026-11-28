@@ -26,6 +26,7 @@ This skill adapts Matt Pocock's engineering workflows (`grill-with-docs`, design
 ├── components/
 │   └── <component>/
 │       ├── DESIGN_SPEC.md  # Component spec (authored via engineering-design-spec once couplings lock)
+│       ├── gdt_scheme.json # Process-calibrated ASME Y14.5-2018 / ISO GPS GD&T scheme (gdt-tolerancing)
 │       ├── plan.md         # Component vertical tracer-bullet slices ([AFK] / [HITL]) + Hardware TDD
 │       ├── exports/        # .step, .3mf, .stl, .dxf
 │       ├── renders/        # Multi-angle inspection PNGs
@@ -73,7 +74,7 @@ Once a component's upstream couplings in `PROJECT_MAP.md` are resolved:
    ```bash
    python3 ~/.gemini/config/plugins/cad/skills/cad-project-planner/scripts/project_tools.py add-component <project_dir> <component_slug> --engine solidcraft --cfd
    ```
-2. Activate `engineering-design-spec` to author `components/<slug>/DESIGN_SPEC.md` at the appropriate rigor tier (Tier 1 / 2 / 3), inheriting locked interface parameters from `PROJECT_MAP.md`.
+2. Activate `engineering-design-spec` and `gdt-tolerancing` to author `components/<slug>/DESIGN_SPEC.md` and `components/<slug>/gdt_scheme.json` at the appropriate rigor tier (Tier 1 / 2 / 3), inheriting locked master datums (`DATUM_A`/`B`/`C`) and interface tolerances from `PROJECT_MAP.md`.
 3. Write `components/<slug>/plan.md` using **vertical tracer-bullet slices** (consult [slicing-patterns.md](./references/slicing-patterns.md)):
    - **Never slice horizontally** (don't detail every sub-feature across all parts before proving mating datums, parametric rebuild, or CFD feasibility).
    - **Slice 1 is always a Tracer Bullet:** Minimal outer envelope + master datums + parametric check + STEP/STL export + 4-view render (and coarse `blockMesh`/`checkMesh` if CFD applies).

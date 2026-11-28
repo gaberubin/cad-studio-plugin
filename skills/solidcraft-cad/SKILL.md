@@ -25,13 +25,15 @@ SolidCraft embeds version-matched documentation inside the MCP server itself. Be
 
 Use `list_commands` **only with filters** (`filter`, `prefix`, `panel`, `compact: true`, `limit`) — never unfiltered (~350 KB). Use `describe_command` to inspect the exact JSON Schema for any command before using it.
 
-## Step 2: Plan Numerically Before Modeling
+## Step 2: Plan Numerically & Datum-First Before Modeling
 
 Before sending geometry commands:
 1. Check current state with `inspect_design {"measure": false, "sketches": false}` (or start clean with `new_design`).
-2. List named user parameters (`wall_t`, `length`, `width`, `hole_d`, `clearance`, etc.) in `mm` / `deg`.
-3. Hand-calculate expected bounding box, body count, and approximate volume after each major stage.
-4. Plan exact world `[x, y, z]` pick coordinates for edges (fillets/chamfers) and faces (shell/sketch-on-face).
+2. Align the part to its 3-2-1 Datum Reference Frame from `gdt_scheme.json` (`DATUM_A` on `Z = 0` / primary seating plane, `DATUM_B` secondary face/bore axis, `DATUM_C` tertiary clock/stop). Dimension functional features directly from datums — never chain sketch dimensions off arbitrary outer edges.
+3. Follow CAD Studio's **process-aware nominal sizing**: model direct-to-fabricate parts (FDM/SLA/laser) at **mean-of-tolerance**, and drawing-controlled CNC/sheet-metal parts at **basic/nominal size** (unless explicitly flagged for direct CAM).
+4. List named user parameters (`wall_t`, `length`, `width`, `hole_d`, `clearance`, etc.) in `mm` / `deg`.
+5. Hand-calculate expected bounding box, body count, and approximate volume after each major stage.
+6. Plan exact world `[x, y, z]` pick coordinates for edges (fillets/chamfers) and faces (shell/sketch-on-face).
 
 ## Step 3: Build Parametrically in Batches
 
@@ -42,9 +44,11 @@ Before sending geometry commands:
 - **Name every feature** clearly so timeline inspection and later edits stay clean.
 - **Fix, don't rebuild:** Use `set_parameter`, `timeline.edit`, `edit.checkpoint` / `edit.restore_checkpoint`, or `undo` instead of starting over.
 
-## Step 4: 2D Drawings, Sheet Metal & Flat Fabrication
+## Step 4: 2D Engineering Drawings, GD&T & Flat Fabrication
 
-- **2D engineering drawings:** Use `drawing.create` + views + dimensions + notes, then **always run `drawing.check`** (or `solidcraft-cli check <design.sc>`) and resolve every finding before exporting.
+- **2D GD&T engineering drawings (Hybrid Dual-Path):**
+  1. Check native GD&T availability first (`list_commands {"prefix": "drawing.gdt", "fields": ["id", "enabled", "planned"]}`). If `drawing.gdt` / `drawing.datum` are enabled, use them natively.
+  2. Otherwise (SolidCraft `0.47.0`, where `drawing.gdt` is `planned`), create associative views and basic/limit dimensions (`drawing.create`, `drawing.view.standard` / `section` / `detail`, `drawing.dimension.add` with `override_text` using `{value}` such as `[{value}]` for basic dims or `{value} +0.05/-0.00`), run **`drawing.check`** and resolve every finding, export SVG via `drawing.export`, and run `../gdt-tolerancing/scripts/render_gdt_sheet.py overlay` (and/or `sheet`) to inject crisp vector ASME/ISO Feature Control Frames and Datum Feature triangles. Inspect the rasterized PNG with `read_file`.
 - **Laser / CNC flat patterns & 2D views:** Export 2D geometry via `file.export_view_dxf` (or sheet-metal flat pattern workflows in SolidCraft). For pure programmatic 2D SVG/DXF patterns, `build123d-cad` is also available.
 
 ## Step 5: Mandatory Verification & Visual Inspection
